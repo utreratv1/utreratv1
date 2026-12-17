@@ -419,7 +419,7 @@
       <iframe
         id="iframeTv"
         class="reproductor"
-        src="https://meshcast.io/view.html?geo=usw2&id=FairStay34978&autoplay=1&muted=0"
+        src="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html"
         allow="autoplay; fullscreen; picture-in-picture; microphone; camera"
         allowfullscreen
         webkitallowfullscreen
@@ -499,12 +499,13 @@
   <script>
     const iframeTv = document.getElementById("iframeTv");
     const modalPubli = document.getElementById("modalPubli");
-    const urlDirecto = "https://meshcast.io/view.html?geo=usw2&id=FairStay34978&autoplay=1&muted=0";
+    const urlDirecto = "http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html";
 
     function forzarSonido() {
       iframeTv.src = "";
       setTimeout(() => {
-        iframeTv.src = urlDirecto + "&t=" + Date.now();
+        const sep = urlDirecto.includes("?") ? "&" : "?";
+        iframeTv.src = urlDirecto + sep + "t=" + Date.now();
       }, 80);
     }
 
