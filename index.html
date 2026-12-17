@@ -144,11 +144,11 @@
     .zona-tv {
       position: relative;
       flex: 1;
-      min-height: 200px;
+      min-height: 220px;
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      background: #000000;
+      background: #050507;
       border: 1px solid var(--border-subtle);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
     }
@@ -188,6 +188,48 @@
       border: none;
       display: block;
       background: #000000;
+    }
+
+    .aviso-directo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(9, 9, 11, 0.88);
+      pointer-events: auto;
+    }
+
+    .aviso-directo h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .aviso-directo p {
+      max-width: 440px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .btn-abrir-directo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #09090b;
+      font-size: 14px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-salir-fs {
@@ -425,6 +467,20 @@
         webkitallowfullscreen
         mozallowfullscreen>
       </iframe>
+
+      <div class="aviso-directo" id="avisoDirecto">
+        <h2>Emisión en directo · Utrera TV</h2>
+        <p>
+          Si el reproductor queda en negro por seguridad del navegador al abrir desde una web segura (HTTPS), abre el directo en una ventana nueva.
+        </p>
+        <a
+          class="btn-abrir-directo"
+          href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html"
+          target="_blank"
+          rel="noopener noreferrer">
+          ▶ Abrir emisión en directo
+        </a>
+      </div>
     </main>
 
     <button type="button" class="btn-salir-fs" id="btnSalirFs" onclick="salirPantallaCompleta()">
