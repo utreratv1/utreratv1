@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UTRERA TV · Emisión en directo</title>
+  <title>UTRERA TV</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
@@ -11,258 +11,128 @@
     body {
       background: #09090b;
       color: #f4f4f5;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: Arial, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 16px 20px;
+      padding: 16px;
     }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      background: #111114;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand img {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-    .brand-title {
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.04em;
-    }
-    .brand-title span { color: #facc15; }
-    .live-status {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #a1a1aa;
-      margin-top: 2px;
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      display: inline-block;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .btn-ctrl {
-      background: #18181b;
-      color: #f4f4f5;
-      border: 1px solid #3f3f46;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-ctrl.primary {
-      background: #facc15;
-      color: #09090b;
-      border-color: #facc15;
-      font-weight: 800;
-    }
-    .player-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 1280px;
-      aspect-ratio: 16 / 9;
-      margin: 18px auto;
-      background: #050507;
-      border: 1px solid #27272a;
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    video {
-      width: 100%;
-      height: 100%;
-      background: #000000;
-      display: none;
-    }
-    .fallback-box {
-      text-align: center;
-      padding: 28px 20px;
-      max-width: 520px;
-    }
-    .fallback-box h2 {
-      font-size: 22px;
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-    .fallback-box p {
-      font-size: 14px;
-      color: #a1a1aa;
-      line-height: 1.5;
-      margin-bottom: 20px;
-    }
-    .play-big-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: #facc15;
-      color: #09090b;
-      font-weight: 800;
-      font-size: 17px;
-      padding: 14px 28px;
-      border-radius: 999px;
-      text-decoration: none;
-    }
-    .bottombar {
+    .barra {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding: 12px 16px;
-      background: #111114;
+      background: #141418;
       border: 1px solid #27272a;
       border-radius: 12px;
+      padding: 12px 16px;
     }
-    .bottom-brand {
-      font-weight: 800;
-      font-size: 13px;
-      color: #facc15;
-      letter-spacing: 0.05em;
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .social-and-ads {
+    .marca img {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .titulo {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .titulo span { color: #facc15; }
+    .estado {
+      font-size: 12px;
+      color: #4ade80;
+      margin-top: 2px;
+    }
+    .centro {
+      margin: 24px auto;
+      width: 100%;
+      max-width: 900px;
+      background: #141418;
+      border: 1px solid #27272a;
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .centro h1 {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    .centro p {
+      color: #a1a1aa;
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+    .btn-play {
+      display: inline-block;
+      background: #facc15;
+      color: #09090b;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 16px 34px;
+      border-radius: 999px;
+    }
+    .enlaces {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .social-btn {
-      background: #18181b;
-      color: #f4f4f5;
-      border: 1px solid #3f3f46;
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12px;
-      font-weight: 600;
+    .btn-red {
+      background: #1f1f26;
+      color: #ffffff;
       text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid #3f3f46;
     }
-    .ads-btn {
+    .btn-publi {
       background: #facc15;
       color: #09090b;
-      border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 12px;
-      font-weight: 800;
       text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <img src="logo.png" alt="Logo Utrera TV" />
+  <div class="barra">
+    <div class="marca">
+      <img src="logo.png" alt="Utrera TV" />
       <div>
-        <div class="brand-title">UTRERA <span>TV</span></div>
-        <div class="live-status"><span class="live-dot"></span> Emisión en directo</div>
+        <div class="titulo">UTRERA <span>TV</span></div>
+        <div class="estado">● Emisión en directo</div>
       </div>
     </div>
-    <div class="controls">
-      <button id="btnSonido" class="btn-ctrl" type="button">Sonido</button>
-      <button id="btnPantalla" class="btn-ctrl primary" type="button">Pantalla completa</button>
+  </div>
+
+  <div class="centro">
+    <h1>Emisión en directo de Utrera TV</h1>
+    <p>Pulsa el botón para abrir la emisión en una ventana nueva.</p>
+    <a class="btn-play" href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html" target="_blank" rel="noopener noreferrer">
+      ▶ PLAY EN DIRECTO
+    </a>
+  </div>
+
+  <div class="barra">
+    <div class="titulo" style="font-size:14px;">UTRERA <span>TV</span></div>
+    <div class="enlaces">
+      <a class="btn-red" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn-red" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a class="btn-red" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a class="btn-red" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="btn-publi" href="mailto:publicidad@utreratv.es?subject=Publicidad%20Utrera%20TV">Publicítate con nosotros</a>
     </div>
-  </header>
-
-  <main id="playerBox" class="player-wrapper">
-    <video id="videoPlayer" playsinline controls muted></video>
-    <div id="fallbackBox" class="fallback-box">
-      <h2>Emisión en directo de Utrera TV</h2>
-      <p>
-        Pulsa el botón para abrir la emisión actual en una pestaña nueva o configura un enlace HLS seguro en <code>https://</code> para reproducirlo dentro de la caja.
-      </p>
-      <a
-        class="play-big-btn"
-        href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        ▶ Ver emisión en directo
-      </a>
-    </div>
-  </main>
-
-  <footer class="bottombar">
-    <div class="bottom-brand">UTRERA TV</div>
-    <div class="social-and-ads">
-      <a class="social-btn" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a class="social-btn" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
-      <a class="social-btn" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a class="ads-btn" href="mailto:publicidad@utreratv.es?subject=Publicidad%20Utrera%20TV">Publicítate con nosotros</a>
-    </div>
-  </footer>
-
-  <script>
-    // Pon aquí tu enlace seguro HTTPS (.m3u8) si dispones de él; déjalo vacío "" para usar el acceso directo
-    const STREAM_HTTPS_URL = "";
-
-    const video = document.getElementById("videoPlayer");
-    const fallbackBox = document.getElementById("fallbackBox");
-    const playerBox = document.getElementById("playerBox");
-    const btnSonido = document.getElementById("btnSonido");
-    const btnPantalla = document.getElementById("btnPantalla");
-
-    function iniciarReproductorHttps(url) {
-      if (!url || !url.startsWith("https://")) return;
-
-      fallbackBox.style.display = "none";
-      video.style.display = "block";
-
-      if (Hls.isSupported()) {
-        const hls = new Hls({ enableWorker: true });
-        hls.loadSource(url);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, function () {
-          video.play().catch(function () {});
-        });
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = url;
-        video.addEventListener("loadedmetadata", function () {
-          video.play().catch(function () {});
-        });
-      }
-    }
-
-    btnSonido.addEventListener("click", function () {
-      video.muted = !video.muted;
-      btnSonido.textContent = video.muted ? "Activar sonido" : "Sonido activo";
-    });
-
-    btnPantalla.addEventListener("click", function () {
-      if (!document.fullscreenElement) {
-        playerBox.requestFullscreen().catch(function () {});
-      } else {
-        document.exitFullscreen().catch(function () {});
-      }
-    });
-
-    iniciarReproductorHttps(STREAM_HTTPS_URL);
-  </script>
+  </div>
 </body>
 </html>
