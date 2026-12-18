@@ -40,16 +40,9 @@
       border-radius: 8px;
       object-fit: cover;
     }
-    .titulo {
-      font-size: 18px;
-      font-weight: bold;
-    }
+    .titulo { font-size: 18px; font-weight: bold; }
     .titulo span { color: #facc15; }
-    .estado {
-      font-size: 12px;
-      color: #4ade80;
-      margin-top: 2px;
-    }
+    .estado { font-size: 12px; color: #4ade80; margin-top: 2px; }
     .centro {
       margin: 24px auto;
       width: 100%;
@@ -60,16 +53,8 @@
       padding: 56px 24px;
       text-align: center;
     }
-    .centro h1 {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-    .centro p {
-      color: #a1a1aa;
-      font-size: 16px;
-      margin-bottom: 34px;
-      min-height: 24px;
-    }
+    .centro h1 { font-size: 28px; margin-bottom: 10px; }
+    .centro p { color: #a1a1aa; font-size: 16px; margin-bottom: 34px; }
     .btn-play {
       display: inline-flex;
       align-items: center;
@@ -79,27 +64,15 @@
       color: #09090b;
       font-size: clamp(24px, 4vw, 38px);
       font-weight: 900;
-      text-decoration: none;
+      border: none;
       padding: 26px 56px;
       border-radius: 999px;
+      cursor: pointer;
       box-shadow: 0 14px 36px rgba(250, 204, 21, 0.28);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .btn-play:hover {
-      transform: scale(1.03);
-      box-shadow: 0 18px 44px rgba(250, 204, 21, 0.38);
-    }
-    .btn-play.reabierto {
-      outline: 4px solid rgba(250, 204, 21, 0.45);
-    }
-    .enlaces {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .enlaces { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .btn-red {
-      background: #1f1f26;
+      background: rgba(20, 20, 24, 0.88);
       color: #ffffff;
       text-decoration: none;
       padding: 8px 14px;
@@ -116,72 +89,177 @@
       font-size: 13px;
       font-weight: bold;
     }
+    /* Vista de emisión a pantalla completa con controles superpuestos */
+    .sala-emision {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050507;
+    }
+    .sala-emision.activa { display: block; }
+    .marco-emision {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+    }
+    .aviso-externo {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+    .overlay-arriba {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .overlay-abajo {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .overlay-arriba a, .overlay-arriba button, .overlay-abajo a, .overlay-abajo button {
+      pointer-events: auto;
+    }
+    .btn-cerrar {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .badge-vivo {
+      background: rgba(20, 20, 24, 0.88);
+      border: 1px solid #3f3f46;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #4ade80;
+    }
   </style>
 </head>
 <body>
-  <div class="barra">
-    <div class="marca">
-      <img src="logo.png" alt="Utrera TV" />
-      <div>
-        <div class="titulo">UTRERA <span>TV</span></div>
-        <div class="estado">● Emisión en directo</div>
+  <div id="portada" style="min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;">
+    <div class="barra">
+      <div class="marca">
+        <img src="logo.png" alt="Utrera TV" />
+        <div>
+          <div class="titulo">UTRERA <span>TV</span></div>
+          <div class="estado">● Emisión en directo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="centro">
+      <h1>Emisión en directo de Utrera TV</h1>
+      <p id="textoPortada">Pulsa PLAY para entrar en la emisión con los botones superpuestos.</p>
+      <button id="btnPlay" class="btn-play" type="button">
+        <span>▶</span>
+        <span>PLAY EN DIRECTO</span>
+      </button>
+    </div>
+
+    <div class="barra">
+      <div class="titulo" style="font-size:14px;">UTRERA <span>TV</span></div>
+      <div class="enlaces">
+        <a class="btn-red" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="btn-red" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="btn-red" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="btn-red" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn-publi" href="mailto:publicidad@utreratv.es?subject=Publicidad%20Utrera%20TV">Publicítate con nosotros</a>
       </div>
     </div>
   </div>
 
-  <div class="centro">
-    <h1>Emisión en directo de Utrera TV</h1>
-    <p id="mensajeEstado">Pulsa el botón grande para abrir la emisión en una ventana nueva.</p>
-    <a
-      id="btnPlay"
-      class="btn-play"
-      href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span>▶</span>
-      <span id="textoPlay">PLAY EN DIRECTO</span>
-    </a>
-  </div>
+  <div id="salaEmision" class="sala-emision" aria-live="polite">
+    <iframe id="iframeEmision" class="marco-emision" allow="autoplay; fullscreen" allowfullscreen></iframe>
 
-  <div class="barra">
-    <div class="titulo" style="font-size:14px;">UTRERA <span>TV</span></div>
-    <div class="enlaces">
-      <a class="btn-red" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a class="btn-red" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
-      <a class="btn-red" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
-      <a class="btn-red" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <div id="avisoExterno" class="aviso-externo">
+      <h2>La señal actual está en HTTP y el navegador bloquea incrustarla aquí</h2>
+      <p style="max-width:520px;color:#a1a1aa;">
+        Puedes abrir el directo en una ventana aparte y, cuando termines, pulsar <strong>Cerrar emisión</strong> para volver a la portada.
+      </p>
+      <a class="btn-play" style="font-size:20px;padding:18px 34px;" href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html" target="_blank" rel="noopener noreferrer">
+        Abrir señal en ventana nueva
+      </a>
+    </div>
+
+    <div class="overlay-arriba">
+      <div class="badge-vivo">● UTRERA TV EN DIRECTO</div>
+      <button id="btnCerrarEmision" class="btn-cerrar" type="button">✕ Cerrar emisión</button>
+    </div>
+
+    <div class="overlay-abajo">
+      <div class="enlaces">
+        <a class="btn-red" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="btn-red" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="btn-red" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="btn-red" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
       <a class="btn-publi" href="mailto:publicidad@utreratv.es?subject=Publicidad%20Utrera%20TV">Publicítate con nosotros</a>
     </div>
   </div>
 
   <script>
+    // Si algún día tienes una URL HTTPS incrustable, ponla aquí; si empieza por http:// se usa el acceso externo
+    const URL_EMISION = "http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html";
+
+    const portada = document.getElementById("portada");
+    const salaEmision = document.getElementById("salaEmision");
+    const iframeEmision = document.getElementById("iframeEmision");
+    const avisoExterno = document.getElementById("avisoExterno");
     const btnPlay = document.getElementById("btnPlay");
-    const textoPlay = document.getElementById("textoPlay");
-    const mensajeEstado = document.getElementById("mensajeEstado");
-    let directoAbierto = false;
+    const btnCerrarEmision = document.getElementById("btnCerrarEmision");
+    const textoPortada = document.getElementById("textoPortada");
 
-    btnPlay.addEventListener("click", () => {
-      directoAbierto = true;
-      btnPlay.classList.remove("reabierto");
-      textoPlay.textContent = "DIRECTO ABIERTO · PULSA PARA REABRIR";
-      mensajeEstado.textContent = "La emisión se ha abierto en otra ventana. Al volver aquí podrás pulsar PLAY de nuevo.";
-    });
+    function abrirEmision() {
+      portada.style.display = "none";
+      salaEmision.classList.add("activa");
 
-    function restaurarPlayAlVolver() {
-      if (!directoAbierto) return;
-      textoPlay.textContent = "PLAY EN DIRECTO";
-      btnPlay.classList.add("reabierto");
-      mensajeEstado.textContent = "¿Has cerrado el directo? Pulsa PLAY para volver a entrar.";
+      if (URL_EMISION.startsWith("https://")) {
+        avisoExterno.style.display = "none";
+        iframeEmision.style.display = "block";
+        iframeEmision.src = URL_EMISION;
+      } else {
+        iframeEmision.style.display = "none";
+        iframeEmision.src = "";
+        avisoExterno.style.display = "flex";
+      }
     }
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible") {
-        restaurarPlayAlVolver();
-      }
-    });
+    function cerrarEmision() {
+      iframeEmision.src = "";
+      iframeEmision.style.display = "none";
+      salaEmision.classList.remove("activa");
+      portada.style.display = "flex";
+      textoPortada.textContent = "Emisión cerrada. Pulsa PLAY para volver al directo.";
+    }
 
-    window.addEventListener("focus", restaurarPlayAlVolver);
+    btnPlay.addEventListener("click", abrirEmision);
+    btnCerrarEmision.addEventListener("click", cerrarEmision);
   </script>
 </body>
 </html>
