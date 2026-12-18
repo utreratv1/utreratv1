@@ -53,31 +53,44 @@
     .centro {
       margin: 24px auto;
       width: 100%;
-      max-width: 900px;
+      max-width: 960px;
       background: #141418;
       border: 1px solid #27272a;
-      border-radius: 16px;
-      padding: 48px 24px;
+      border-radius: 18px;
+      padding: 56px 24px;
       text-align: center;
     }
     .centro h1 {
-      font-size: 26px;
-      margin-bottom: 12px;
+      font-size: 28px;
+      margin-bottom: 10px;
     }
     .centro p {
       color: #a1a1aa;
-      font-size: 15px;
-      margin-bottom: 28px;
+      font-size: 16px;
+      margin-bottom: 34px;
+      min-height: 24px;
     }
     .btn-play {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
       background: #facc15;
       color: #09090b;
-      font-size: 20px;
-      font-weight: bold;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
       text-decoration: none;
-      padding: 16px 34px;
+      padding: 26px 56px;
       border-radius: 999px;
+      box-shadow: 0 14px 36px rgba(250, 204, 21, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-play:hover {
+      transform: scale(1.03);
+      box-shadow: 0 18px 44px rgba(250, 204, 21, 0.38);
+    }
+    .btn-play.reabierto {
+      outline: 4px solid rgba(250, 204, 21, 0.45);
     }
     .enlaces {
       display: flex;
@@ -118,9 +131,16 @@
 
   <div class="centro">
     <h1>Emisión en directo de Utrera TV</h1>
-    <p>Pulsa el botón para abrir la emisión en una ventana nueva.</p>
-    <a class="btn-play" href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html" target="_blank" rel="noopener noreferrer">
-      ▶ PLAY EN DIRECTO
+    <p id="mensajeEstado">Pulsa el botón grande para abrir la emisión en una ventana nueva.</p>
+    <a
+      id="btnPlay"
+      class="btn-play"
+      href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>▶</span>
+      <span id="textoPlay">PLAY EN DIRECTO</span>
     </a>
   </div>
 
@@ -134,5 +154,34 @@
       <a class="btn-publi" href="mailto:publicidad@utreratv.es?subject=Publicidad%20Utrera%20TV">Publicítate con nosotros</a>
     </div>
   </div>
+
+  <script>
+    const btnPlay = document.getElementById("btnPlay");
+    const textoPlay = document.getElementById("textoPlay");
+    const mensajeEstado = document.getElementById("mensajeEstado");
+    let directoAbierto = false;
+
+    btnPlay.addEventListener("click", () => {
+      directoAbierto = true;
+      btnPlay.classList.remove("reabierto");
+      textoPlay.textContent = "DIRECTO ABIERTO · PULSA PARA REABRIR";
+      mensajeEstado.textContent = "La emisión se ha abierto en otra ventana. Al volver aquí podrás pulsar PLAY de nuevo.";
+    });
+
+    function restaurarPlayAlVolver() {
+      if (!directoAbierto) return;
+      textoPlay.textContent = "PLAY EN DIRECTO";
+      btnPlay.classList.add("reabierto");
+      mensajeEstado.textContent = "¿Has cerrado el directo? Pulsa PLAY para volver a entrar.";
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        restaurarPlayAlVolver();
+      }
+    });
+
+    window.addEventListener("focus", restaurarPlayAlVolver);
+  </script>
 </body>
 </html>
