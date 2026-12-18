@@ -194,11 +194,13 @@
       min-height: 44px;
       padding: 6px 20px;
       border-radius: 10px;
-      text-decoration: none;
+      border: none;
+      cursor: pointer;
       background: #facc15;
       color: #09090b;
       font-weight: 800;
       line-height: 1.15;
+      font-family: inherit;
       transition: transform 0.12s ease, filter 0.12s ease;
     }
     .btn-publi:hover { transform: translateY(-1px); filter: brightness(1.05); }
@@ -213,6 +215,91 @@
       font-weight: 700;
       opacity: 0.85;
       margin-top: 1px;
+    }
+
+    /* Ventana modal de publicidad */
+    .modal-fondo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-fondo.abierto { display: flex; }
+    .modal-caja {
+      width: 100%;
+      max-width: 420px;
+      background: #141418;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      position: relative;
+      text-align: center;
+    }
+    .modal-cerrar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #1f1f26;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-cerrar:hover { background: #2c2c35; }
+    .modal-titulo {
+      font-size: 20px;
+      font-weight: 800;
+      color: #facc15;
+      margin-bottom: 4px;
+    }
+    .modal-subtitulo {
+      font-size: 13px;
+      color: #a1a1aa;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .contacto-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .contacto-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #1c1c22;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      color: #f4f4f5;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .contacto-item:hover {
+      transform: translateY(-1px);
+      border-color: rgba(250, 204, 21, 0.55);
+    }
+    .contacto-nombre {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .contacto-dato {
+      font-size: 16px;
+      font-weight: 800;
+      color: #facc15;
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
@@ -273,11 +360,35 @@
         <span>Instagram</span>
       </a>
 
-      <a class="btn-publi" href="mailto:publicidad@utreratv.es?subject=Publicidad%20Utrera%20TV">
+      <button id="btnPubli" class="btn-publi" type="button">
         <span class="linea-principal">📢 Publicítate con nosotros</span>
-        <span class="linea-sub">✉ E-mail</span>
-      </a>
+        <span class="linea-sub">Departamento comercial</span>
+      </button>
     </footer>
+  </div>
+
+  <!-- Ventana modal de Departamento comercial -->
+  <div id="modalPubli" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-caja">
+      <button id="btnCerrarModal" class="modal-cerrar" type="button" aria-label="Cerrar">✕</button>
+      <div id="modalTitulo" class="modal-titulo">Publicítate con nosotros</div>
+      <div class="modal-subtitulo">Departamento comercial</div>
+
+      <div class="contacto-lista">
+        <a class="contacto-item" href="tel:+34637308407">
+          <span class="contacto-nombre">Ana González</span>
+          <span class="contacto-dato">📞 637 30 84 07</span>
+        </a>
+        <a class="contacto-item" href="tel:+34661678195">
+          <span class="contacto-nombre">Luis Núñez</span>
+          <span class="contacto-dato">📞 661 67 81 95</span>
+        </a>
+        <a class="contacto-item" href="mailto:utreratv1@gmail.com?subject=Publicidad%20Utrera%20TV">
+          <span class="contacto-nombre">Correo electrónico</span>
+          <span class="contacto-dato">✉ utreratv1@gmail.com</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -290,33 +401,4 @@
     if (Hls.isSupported()) {
       const hls = new Hls({ enableWorker: true });
       hls.loadSource(STREAM_URL);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {});
-      });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = STREAM_URL;
-      video.addEventListener("loadedmetadata", () => {
-        video.play().catch(() => {});
-      });
-    }
-
-    btnSonido.addEventListener("click", () => {
-      video.muted = !video.muted;
-      btnSonido.textContent = video.muted ? "🔊 Sonido" : "🔇 Silenciar";
-    });
-
-    btnPantalla.addEventListener("click", () => {
-      if (!document.fullscreenElement) {
-        if (cajaVideo.requestFullscreen) {
-          cajaVideo.requestFullscreen().catch(() => {});
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        }
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    });
-  </script>
-</body>
-</html>
+      hls.attach
