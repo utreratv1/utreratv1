@@ -8,39 +8,44 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      height: 100%;
       background: #09090b;
       color: #f4f4f5;
       font-family: Arial, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 16px;
+    }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: 12px 16px;
     }
     .barra {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       background: #141418;
       border: 1px solid #27272a;
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 10px 14px;
+      position: relative;
+      z-index: 5;
     }
     .marca {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
     .marca img {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 8px;
       object-fit: cover;
     }
-    .titulo { font-size: 18px; font-weight: bold; }
+    .titulo { font-size: 17px; font-weight: bold; }
     .titulo span { color: #facc15; }
     .estado { font-size: 12px; color: #4ade80; margin-top: 2px; }
     .controles-top {
@@ -54,7 +59,7 @@
       color: #ffffff;
       border: 1px solid #3f3f46;
       border-radius: 999px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
@@ -65,11 +70,11 @@
       border-color: #facc15;
     }
     .reproductor-caja {
-      position: relative;
       width: 100%;
       max-width: 1280px;
-      aspect-ratio: 16 / 9;
-      margin: 18px auto;
+      height: 100%;
+      max-height: calc(100dvh - 170px);
+      margin: 0 auto;
       background: #000000;
       border: 1px solid #27272a;
       border-radius: 14px;
@@ -84,7 +89,12 @@
       background: #000000;
       object-fit: contain;
     }
-    .enlaces { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .enlaces {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .btn-red {
       display: inline-flex;
       align-items: center;
@@ -95,7 +105,7 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: bold;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       transition: transform 0.12s ease, filter 0.12s ease;
     }
     .btn-red:hover {
@@ -109,7 +119,7 @@
       flex-shrink: 0;
     }
     .btn-fb { background: #1877f2; }
-    .btn-tt { background: #010101; border-color: #3f3f46; }
+    .btn-tt { background: #010101; border-color: #52525b; }
     .btn-yt { background: #ff0000; }
     .btn-ig {
       background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
@@ -126,11 +136,21 @@
       font-size: 13px;
       font-weight: bold;
     }
+    @media (max-width: 720px) {
+      body {
+        height: auto;
+        grid-template-rows: auto auto auto;
+      }
+      .reproductor-caja {
+        aspect-ratio: 16 / 9;
+        max-height: none;
+      }
+    }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 </head>
 <body>
-  <div class="barra">
+  <header class="barra">
     <div class="marca">
       <img src="logo.png" alt="Utrera TV" />
       <div>
@@ -142,13 +162,13 @@
       <button id="btnSonido" class="btn-ctrl" type="button">Activar sonido</button>
       <button id="btnPantalla" class="btn-ctrl primario" type="button">Pantalla completa</button>
     </div>
-  </div>
+  </header>
 
-  <div id="playerBox" class="reproductor-caja">
+  <main id="playerBox" class="reproductor-caja">
     <video id="videoPlayer" playsinline controls muted autoplay></video>
-  </div>
+  </main>
 
-  <div class="barra">
+  <footer class="barra">
     <div class="titulo" style="font-size:14px;">UTRERA <span>TV</span></div>
     <div class="enlaces">
       <a class="btn-red btn-fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -181,10 +201,45 @@
 
       <a class="btn-publi" href="mailto:publicidad@utreratv.es?subject=Publicidad%20Utrera%20TV">Publicítate con nosotros</a>
     </div>
-  </div>
+  </footer>
 
   <script>
     const STREAM_URL = "https://utreratv.duckdns.org/memfs/066e4c21-201b-4378-a771-fd144c6c3b21.m3u8";
     const video = document.getElementById("videoPlayer");
     const playerBox = document.getElementById("playerBox");
-    const btnSonido =
+    const btnSonido = document.getElementById("btnSonido");
+    const btnPantalla = document.getElementById("btnPantalla");
+
+    if (Hls.isSupported()) {
+      const hls = new Hls({ enableWorker: true });
+      hls.loadSource(STREAM_URL);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function () {
+        video.play().catch(function () {});
+      });
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = STREAM_URL;
+      video.addEventListener("loadedmetadata", function () {
+        video.play().catch(function () {});
+      });
+    }
+
+    btnSonido.addEventListener("click", function () {
+      video.muted = !video.muted;
+      btnSonido.textContent = video.muted ? "Activar sonido" : "Silenciar";
+    });
+
+    btnPantalla.addEventListener("click", function () {
+      if (!document.fullscreenElement) {
+        if (playerBox.requestFullscreen) {
+          playerBox.requestFullscreen().catch(function () {});
+        } else if (video.webkitEnterFullscreen) {
+          video.webkitEnterFullscreen();
+        }
+      } else {
+        document.exitFullscreen().catch(function () {});
+      }
+    });
+  </script>
+</body>
+</html>
