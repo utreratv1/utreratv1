@@ -72,7 +72,7 @@
     }
     .enlaces { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .btn-red {
-      background: rgba(20, 20, 24, 0.88);
+      background: rgba(20, 20, 24, 0.9);
       color: #ffffff;
       text-decoration: none;
       padding: 8px 14px;
@@ -89,7 +89,6 @@
       font-size: 13px;
       font-weight: bold;
     }
-    /* Vista de emisión a pantalla completa con controles superpuestos */
     .sala-emision {
       display: none;
       position: fixed;
@@ -98,22 +97,6 @@
       background: #050507;
     }
     .sala-emision.activa { display: block; }
-    .marco-emision {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: none;
-    }
-    .aviso-externo {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      padding: 24px;
-      text-align: center;
-    }
     .overlay-arriba {
       position: fixed;
       top: 16px;
@@ -123,7 +106,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      pointer-events: none;
     }
     .overlay-abajo {
       position: fixed;
@@ -135,23 +117,19 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      pointer-events: none;
-    }
-    .overlay-arriba a, .overlay-arriba button, .overlay-abajo a, .overlay-abajo button {
-      pointer-events: auto;
     }
     .btn-cerrar {
       background: #ef4444;
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 12px 20px;
+      padding: 12px 22px;
       font-size: 14px;
       font-weight: bold;
       cursor: pointer;
     }
     .badge-vivo {
-      background: rgba(20, 20, 24, 0.88);
+      background: rgba(20, 20, 24, 0.9);
       border: 1px solid #3f3f46;
       border-radius: 999px;
       padding: 8px 14px;
@@ -175,7 +153,7 @@
 
     <div class="centro">
       <h1>Emisión en directo de Utrera TV</h1>
-      <p id="textoPortada">Pulsa PLAY para entrar en la emisión con los botones superpuestos.</p>
+      <p id="textoPortada">Pulsa PLAY para abrir la emisión en directo.</p>
       <button id="btnPlay" class="btn-play" type="button">
         <span>▶</span>
         <span>PLAY EN DIRECTO</span>
@@ -194,19 +172,7 @@
     </div>
   </div>
 
-  <div id="salaEmision" class="sala-emision" aria-live="polite">
-    <iframe id="iframeEmision" class="marco-emision" allow="autoplay; fullscreen" allowfullscreen></iframe>
-
-    <div id="avisoExterno" class="aviso-externo">
-      <h2>La señal actual está en HTTP y el navegador bloquea incrustarla aquí</h2>
-      <p style="max-width:520px;color:#a1a1aa;">
-        Puedes abrir el directo en una ventana aparte y, cuando termines, pulsar <strong>Cerrar emisión</strong> para volver a la portada.
-      </p>
-      <a class="btn-play" style="font-size:20px;padding:18px 34px;" href="http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html" target="_blank" rel="noopener noreferrer">
-        Abrir señal en ventana nueva
-      </a>
-    </div>
-
+  <div id="salaEmision" class="sala-emision">
     <div class="overlay-arriba">
       <div class="badge-vivo">● UTRERA TV EN DIRECTO</div>
       <button id="btnCerrarEmision" class="btn-cerrar" type="button">✕ Cerrar emisión</button>
@@ -224,42 +190,24 @@
   </div>
 
   <script>
-    // Si algún día tienes una URL HTTPS incrustable, ponla aquí; si empieza por http:// se usa el acceso externo
     const URL_EMISION = "http://46.234.146.90:8080/066e4c21-201b-4378-a771-fd144c6c3b21.html";
-
     const portada = document.getElementById("portada");
     const salaEmision = document.getElementById("salaEmision");
-    const iframeEmision = document.getElementById("iframeEmision");
-    const avisoExterno = document.getElementById("avisoExterno");
     const btnPlay = document.getElementById("btnPlay");
     const btnCerrarEmision = document.getElementById("btnCerrarEmision");
     const textoPortada = document.getElementById("textoPortada");
 
-    function abrirEmision() {
+    btnPlay.addEventListener("click", () => {
+      window.open(URL_EMISION, "_blank", "noopener,noreferrer");
       portada.style.display = "none";
       salaEmision.classList.add("activa");
+    });
 
-      if (URL_EMISION.startsWith("https://")) {
-        avisoExterno.style.display = "none";
-        iframeEmision.style.display = "block";
-        iframeEmision.src = URL_EMISION;
-      } else {
-        iframeEmision.style.display = "none";
-        iframeEmision.src = "";
-        avisoExterno.style.display = "flex";
-      }
-    }
-
-    function cerrarEmision() {
-      iframeEmision.src = "";
-      iframeEmision.style.display = "none";
+    btnCerrarEmision.addEventListener("click", () => {
       salaEmision.classList.remove("activa");
       portada.style.display = "flex";
       textoPortada.textContent = "Emisión cerrada. Pulsa PLAY para volver al directo.";
-    }
-
-    btnPlay.addEventListener("click", abrirEmision);
-    btnCerrarEmision.addEventListener("click", cerrarEmision);
+    });
   </script>
 </body>
 </html>
