@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
   <title>UTRERA TV</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://utreratv.duckdns.org" crossorigin />
+  <link rel="preload" href="hls.min.js" as="script" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -20,180 +23,75 @@
       gap: 18px;
       padding: 20px 16px;
     }
-    .contenedor {
-      width: 100%;
-      max-width: 1120px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
+    .contenedor { width: 100%; max-width: 1120px; display: flex; flex-direction: column; gap: 18px; }
     .cabecera {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       background: rgba(18, 18, 22, 0.95);
       border: 1px solid rgba(250, 204, 21, 0.25);
-      border-radius: 16px;
-      padding: 12px 18px;
+      border-radius: 16px; padding: 12px 18px;
     }
     .marca { display: flex; align-items: center; gap: 12px; }
-    .marca img {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
+    .marca img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.14); }
     .titulo { font-size: 18px; font-weight: 800; color: #ffffff; }
     .estado { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a1a1aa; margin-top: 3px; }
-    .punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+    .punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #facc15; }
     .controles { display: flex; align-items: center; gap: 10px; }
     .btn-top {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #18181d;
-      color: #f4f4f5;
+      display: inline-flex; align-items: center; gap: 7px; border-radius: 10px; padding: 9px 15px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.16); background: #18181d; color: #f4f4f5;
     }
-    .btn-top.pantalla {
-      background: #facc15;
-      color: #09090b;
-      border-color: #facc15;
-    }
+    .btn-top.pantalla { background: #facc15; color: #09090b; border-color: #facc15; }
     .caja-video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 2px solid rgba(250, 204, 21, 0.42);
-      position: relative;
+      width: 100%; aspect-ratio: 16 / 9; background: #000000; border-radius: 18px; overflow: hidden;
+      border: 2px solid rgba(250, 204, 21, 0.42); position: relative;
     }
-    video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      background: #000000;
-      object-fit: contain;
+    video { width: 100%; height: 100%; display: block; background: #000000; object-fit: contain; }
+    .cargando {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      background: #000000; color: #a1a1aa; font-size: 14px; text-align: center; padding: 16px;
     }
+    .cargando.oculto { display: none; }
+    .cargando img { width: 56px; height: 56px; border-radius: 12px; }
+    .spinner {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 4px solid rgba(250, 204, 21, 0.25); border-top-color: #facc15;
+      animation: giro 0.9s linear infinite;
+    }
+    @keyframes giro { to { transform: rotate(360deg); } }
     .pie-redes {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: rgba(18, 18, 22, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(18, 18, 22, 0.95); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px; padding: 12px 16px;
     }
     .btn-red {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
-      text-decoration: none;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      background: #17171c;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 10px;
+      text-decoration: none; color: #ffffff; font-size: 14px; font-weight: 700;
+      background: #17171c; border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .icono-circulo {
-      width: 22px; height: 22px; border-radius: 50%; background: #1877f2;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .icono-yt {
-      width: 26px; height: 18px; border-radius: 5px; background: #ff0000;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .icono-ig {
-      width: 22px; height: 22px; border-radius: 6px;
-      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
-      display: inline-flex; align-items: center; justify-content: center;
-    }
+    .icono-circulo { width: 22px; height: 22px; border-radius: 50%; background: #1877f2; display: inline-flex; align-items: center; justify-content: center; }
+    .icono-yt { width: 26px; height: 18px; border-radius: 5px; background: #ff0000; display: inline-flex; align-items: center; justify-content: center; }
+    .icono-ig { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4); display: inline-flex; align-items: center; justify-content: center; }
     .btn-red svg { width: 14px; height: 14px; fill: #ffffff; }
     .btn-publi {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 6px 20px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      background: #facc15;
-      color: #09090b;
-      font-weight: 800;
-      line-height: 1.15;
-      font-family: inherit;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 44px; padding: 6px 20px; border-radius: 10px; border: none; cursor: pointer;
+      background: #facc15; color: #09090b; font-weight: 800; line-height: 1.15; font-family: inherit;
     }
     .btn-publi .linea-principal { font-size: 13px; }
     .btn-publi .linea-sub { font-size: 10px; opacity: 0.85; margin-top: 1px; }
-
-    .modal-fondo {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: rgba(0, 0, 0, 0.78);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
+    .modal-fondo { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.78); align-items: center; justify-content: center; padding: 16px; }
     .modal-fondo.abierto { display: flex; }
-    .modal-caja {
-      width: 100%;
-      max-width: 420px;
-      background: #141418;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      border-radius: 18px;
-      padding: 24px 22px;
-      position: relative;
-      text-align: center;
-    }
-    .modal-cerrar {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #1f1f26;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+    .modal-caja { width: 100%; max-width: 420px; background: #141418; border: 1px solid rgba(250, 204, 21, 0.45); border-radius: 18px; padding: 24px 22px; position: relative; text-align: center; }
+    .modal-cerrar { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.16); background: #1f1f26; color: #ffffff; font-size: 16px; font-weight: bold; cursor: pointer; }
     .modal-titulo { font-size: 20px; font-weight: 800; color: #facc15; margin-bottom: 4px; }
     .modal-subtitulo { font-size: 13px; color: #a1a1aa; margin-bottom: 18px; text-transform: uppercase; }
     .contacto-lista { display: flex; flex-direction: column; gap: 10px; }
-    .contacto-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #1c1c22;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      text-decoration: none;
-      color: #f4f4f5;
-    }
+    .contacto-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 12px 14px; border-radius: 12px; background: #1c1c22; border: 1px solid rgba(255, 255, 255, 0.1); text-decoration: none; color: #f4f4f5; }
     .contacto-nombre { font-size: 14px; font-weight: 700; color: #ffffff; }
     .contacto-dato { font-size: 16px; font-weight: 800; color: #facc15; }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
   </style>
 </head>
 <body>
@@ -203,10 +101,9 @@
         <img src="logo.png" alt="Utrera TV" />
         <div>
           <div class="titulo">UTRERA TV</div>
-          <div class="estado"><span class="punto-vivo"></span> En directo</div>
+          <div class="estado"><span class="punto-vivo"></span> Conectando…</div>
         </div>
       </div>
-
       <div class="controles">
         <button id="btnSonido" class="btn-top" type="button">🔊 Sonido</button>
         <button id="btnPantalla" class="btn-top pantalla" type="button">⛶ Pantalla completa</button>
@@ -214,7 +111,12 @@
     </header>
 
     <main id="cajaVideo" class="caja-video">
-      <video id="videoPlayer" playsinline controls muted autoplay></video>
+      <video id="videoPlayer" playsinline controls muted autoplay preload="auto"></video>
+      <div id="cargando" class="cargando" role="status">
+        <img src="logo.png" alt="" />
+        <div class="spinner"></div>
+        <div id="textoCarga">Conectando con el directo…</div>
+      </div>
     </main>
 
     <footer class="pie-redes">
@@ -224,26 +126,22 @@
         </span>
         <span>Facebook</span>
       </a>
-
       <a class="btn-red" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" style="width:18px;height:18px;"><path d="M19.6 6.4a4.8 4.8 0 0 1-3-1.1 4.8 4.8 0 0 1-1.7-3.3h-3.2v13.4a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .9.1V9.3a6 6 0 1 0 5.1 6V9.2a8 8 0 0 0 4.7 1.5V7.5c0-.4 0-.8 0-1.1z"/></svg>
         <span>TikTok</span>
       </a>
-
       <a class="btn-red" href="https://youtube.com" target="_blank" rel="noopener noreferrer">
         <span class="icono-yt">
           <svg viewBox="0 0 24 24" style="width:12px;height:12px;"><path d="M9.5 7.8v8.4l7-4.2-7-4.2z"/></svg>
         </span>
         <span>YouTube</span>
       </a>
-
       <a class="btn-red" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
         <span class="icono-ig">
           <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm4.2 5.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.1-3.4a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>
         </span>
         <span>Instagram</span>
       </a>
-
       <button id="btnPubli" class="btn-publi" type="button" onclick="document.getElementById('modalPubli').classList.add('abierto')">
         <span class="linea-principal">📢 Publicítate con nosotros</span>
         <span class="linea-sub">Departamento comercial</span>
@@ -273,47 +171,124 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
   <script>
     const STREAM_URL = "https://utreratv.duckdns.org/memfs/066e4c21-201b-4378-a771-fd144c6c3b21.m3u8";
     const video = document.getElementById("videoPlayer");
     const cajaVideo = document.getElementById("cajaVideo");
     const btnSonido = document.getElementById("btnSonido");
     const btnPantalla = document.getElementById("btnPantalla");
+    const cargando = document.getElementById("cargando");
+    const textoCarga = document.getElementById("textoCarga");
+    const estado = document.querySelector(".estado");
+    const punto = document.querySelector(".punto-vivo");
+
+    const VERDE = "#22c55e", AMARILLO = "#facc15", ROJO = "#ef4444";
+    // Safari/iPhone reproducen HLS de forma nativa (y es lo más rápido ahí)
+    const NATIVO = /Apple/.test(navigator.vendor) && !!video.canPlayType("application/vnd.apple.mpegurl");
+
+    let hls = null, reintento = null, ultimoTiempo = -1, sinAvance = 0;
+
+    function ponEstado(texto, color) {
+      estado.lastChild.textContent = " " + texto;
+      punto.style.background = color;
+    }
+    function mostrarCarga(msg) { textoCarga.textContent = msg; cargando.classList.remove("oculto"); }
+    function ocultarCarga() { cargando.classList.add("oculto"); }
+
+    function reintentar(ms, msg) {
+      clearTimeout(reintento);
+      ponEstado("Reconectando…", AMARILLO);
+      mostrarCarga(msg || "Reconectando con el directo…");
+      reintento = setTimeout(iniciarEmision, ms);
+    }
+
+    // Carga hls.js desde tu propia web; si el archivo no está, lo pide a la CDN
+    function cargarHls(listo) {
+      if (window.Hls) return listo();
+      const s = document.createElement("script");
+      s.src = "hls.min.js";
+      s.onload = listo;
+      s.onerror = function () {
+        const c = document.createElement("script");
+        c.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
+        c.onload = listo;
+        c.onerror = function () { mostrarCarga("No se pudo cargar el reproductor. Recarga la página."); };
+        document.head.appendChild(c);
+      };
+      document.head.appendChild(s);
+    }
 
     function iniciarEmision() {
-      if (window.Hls && Hls.isSupported()) {
-        const hls = new Hls({ enableWorker: true });
+      clearTimeout(reintento);
+      ponEstado("Conectando…", AMARILLO);
+      mostrarCarga("Conectando con el directo…");
+      if (hls) { hls.destroy(); hls = null; }
+
+      if (NATIVO) {
+        video.src = STREAM_URL;
+        video.load();
+        video.play().catch(function () {});
+        return;
+      }
+      cargarHls(function () {
+        if (!Hls.isSupported()) { mostrarCarga("Tu navegador no puede reproducir el directo."); return; }
+        hls = new Hls({
+          enableWorker: true,
+          lowLatencyMode: false,
+          startFragPrefetch: true,
+          liveSyncDurationCount: 3,
+          maxBufferLength: 12,
+          maxMaxBufferLength: 24,
+          backBufferLength: 15
+        });
         hls.loadSource(STREAM_URL);
         hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, function () {
-          video.play().catch(function () {});
+        hls.on(Hls.Events.MANIFEST_PARSED, function () { video.play().catch(function () {}); });
+        hls.on(Hls.Events.ERROR, function (evento, datos) {
+          if (!datos.fatal) return;
+          const codigo = datos.response && datos.response.code;
+          if (codigo === 509) { reintentar(10000, "Hay muchos espectadores ahora mismo. Reintentando…"); return; }
+          if (datos.type === Hls.ErrorTypes.MEDIA_ERROR) { hls.recoverMediaError(); return; }
+          reintentar(4000);
         });
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = STREAM_URL;
-        video.addEventListener("loadedmetadata", function () {
-          video.play().catch(function () {});
-        });
-      }
+      });
     }
+
+    video.addEventListener("playing", function () { ocultarCarga(); ponEstado("En directo", VERDE); });
+    video.addEventListener("waiting", function () { ponEstado("Cargando…", AMARILLO); });
+    video.addEventListener("error", function () { if (NATIVO) reintentar(5000); });
+
+    // Vigilante: si el vídeo se queda congelado más de 15 s, reconecta solo
+    setInterval(function () {
+      if (video.paused || document.hidden || !navigator.onLine) { sinAvance = 0; return; }
+      if (video.currentTime === ultimoTiempo) {
+        sinAvance++;
+        if (sinAvance >= 3) { sinAvance = 0; reintentar(500); }
+      } else { ultimoTiempo = video.currentTime; sinAvance = 0; }
+    }, 5000);
+
+    // Al volver a la página o recuperar conexión, salta al punto actual del directo
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) return;
+      if (hls && hls.liveSyncPosition) video.currentTime = hls.liveSyncPosition;
+      video.play().catch(function () {});
+    });
+    window.addEventListener("online", iniciarEmision);
+    window.addEventListener("offline", function () { ponEstado("Sin conexión", ROJO); });
 
     iniciarEmision();
 
-    btnSonido.addEventListener("click", function () {
-      video.muted = !video.muted;
+    btnSonido.addEventListener("click", function () { video.muted = !video.muted; });
+    video.addEventListener("volumechange", function () {
       btnSonido.textContent = video.muted ? "🔊 Sonido" : "🔇 Silenciar";
     });
 
     btnPantalla.addEventListener("click", function () {
-      if (!document.fullscreenElement) {
-        if (cajaVideo.requestFullscreen) {
-          cajaVideo.requestFullscreen().catch(function () {});
-        } else if (video.webkitEnterFullscreen) {
-          video.webkitEnterFullscreen();
-        }
-      } else {
-        document.exitFullscreen().catch(function () {});
-      }
+      const activo = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!activo) {
+        if (cajaVideo.requestFullscreen) { cajaVideo.requestFullscreen().catch(function () {}); }
+        else if (video.webkitEnterFullscreen) { video.webkitEnterFullscreen(); }
+      } else if (document.exitFullscreen) { document.exitFullscreen().catch(function () {}); }
     });
   </script>
 </body>
