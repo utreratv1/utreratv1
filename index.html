@@ -51,7 +51,7 @@
   .status img { height:90px; }
   .hidden { display:none !important; }
   .fs-btn { position:absolute; right:14px; bottom:14px; z-index:5; background:#ffc100; color:#000;
-    border:none; border-radius:999px; padding:12px 22px; font-size:clamp(15px,2.2vw,20px);
+    border:none; border-radius:999px; padding:8px 16px; font-size:14px;
     font-weight:900; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,.5); }
   .grid { display:grid; grid-template-columns:1fr; gap:18px; margin-top:22px; }
   .card {
@@ -100,6 +100,13 @@
   footer { text-align:center; padding:26px 20px 40px; color:#aaa; font-size:17px; }
   footer b { color:#ffc100; }
 
+  @media (max-width: 700px) {
+    header { padding:10px 16px 4px; }
+    header img.logo { height:44px; }
+    .slogan { display:none; }
+    main { padding:8px 10px 20px; }
+    .live { font-size:15px; }
+  }
   /* Tablet / ordenador */
   @media (min-width: 1100px) {
     header img.logo { height:84px; }
@@ -131,7 +138,7 @@
  <div class="col-main">
   <div class="player-wrap">
     <video id="video" controls autoplay muted playsinline></video>
-    <button class="fs-btn" id="fs-btn" type="button" aria-label="Pantalla completa">⛶ Pantalla completa</button>
+    <button class="fs-btn" id="fs-btn" type="button" aria-label="Pantalla completa">⛶</button>
     <div class="status" id="status">
       <img src="logo.png" alt="Utrera TV">
       <div id="status-text">Conectando con el directo…</div>
@@ -141,7 +148,7 @@
   <section class="banner-card">
     <div class="banner-slot" id="banner-slot">
       <a id="banner-link" href="mailto:info@utreratv.es?subject=Publicidad%20Utrera%20TV">
-        <img id="banner-img" src="" alt="Anunciante de Utrera TV">
+        <img id="banner-img" decoding="async" src="" alt="Anunciante de Utrera TV">
         <span id="banner-empty">Tu negocio aquí<br><small>Anúnciate en Utrera TV</small></span>
       </a>
     </div>
@@ -159,23 +166,6 @@
  </div>
 
   <div class="grid">
-
-    <section class="card qr-card">
-      <h2>Míranos en tu móvil</h2>
-      <img src="qr.png" alt="Código QR de utreratv.es">
-      <div class="url">utreratv.es</div>
-      <p>Escanea el código y entra directo.</p>
-    </section>
-
-    <section class="card">
-      <h2>El medio local más potente de Utrera</h2>
-      <div class="stats">
-        <div><b>32.000</b><span>seguidores en Facebook</span></div>
-        <div><b>63,7%</b><span>de la audiencia, en Utrera</span></div>
-        <div><b>+1,5 M</b><span>reproducciones en YouTube</span></div>
-        <div><b>+5.000</b><span>suscriptores en YouTube</span></div>
-      </div>
-    </section>
 
     <section class="card social-card">
       <h2>Síguenos en redes sociales</h2>
