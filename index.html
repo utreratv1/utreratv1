@@ -51,6 +51,9 @@
   }
   .status img { height:26px; }
   .hidden { display:none !important; }
+  .sound-btn { position:absolute; right:76px; bottom:14px; z-index:5; background:#ffc100; color:#000;
+    border:0; cursor:pointer; font-weight:900; border-radius:999px; padding:8px 16px; font-size:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.45); }
   .fs-btn { position:absolute; right:14px; bottom:14px; z-index:5; background:#ffc100; color:#000;
     border:none; border-radius:999px; padding:8px 16px; font-size:14px;
     font-weight:900; cursor:pointer; box-shadow:0 4px 18px rgba(0,0,0,.5); }
@@ -137,6 +140,7 @@
  <div class="col-main">
   <div class="player-wrap">
     <video id="video" autoplay muted playsinline></video>
+    <button class="sound-btn" id="sound-btn" type="button" aria-label="Activar sonido">🔇 Sonido</button>
     <button class="fs-btn" id="fs-btn" type="button" aria-label="Pantalla completa">⛶</button>
     </div>
   </div>
