@@ -139,9 +139,6 @@
   <div class="player-wrap">
     <video id="video" controls autoplay muted playsinline></video>
     <button class="fs-btn" id="fs-btn" type="button" aria-label="Pantalla completa">⛶</button>
-    <div class="status" id="status">
-      <img src="logo.png" alt="Utrera TV">
-      <div id="status-text">Conectando con el directo…</div>
     </div>
   </div>
 
@@ -199,12 +196,10 @@
 <script>
   var SRC = "https://utreratv.duckdns.org/memfs/066e4c21-201b-4378-a771-fd144c6c3b21.m3u8";
   var video = document.getElementById("video");
-  var status = document.getElementById("status");
-  var statusText = document.getElementById("status-text");
   var retries = 0;
 
-  function showStatus(msg) { statusText.textContent = msg; status.classList.remove("hidden"); }
-  function hideStatus() { status.classList.add("hidden"); retries = 0; }
+  function showStatus(msg) {}
+  function hideStatus() { retries = 0; }
 
   video.addEventListener("playing", hideStatus);
   video.addEventListener("timeupdate", hideStatus);
