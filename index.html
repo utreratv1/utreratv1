@@ -203,7 +203,15 @@
   video.addEventListener("playing", hideStatus);
   video.addEventListener("timeupdate", hideStatus);
   setTimeout(hideStatus, 8000);
-  video.addEventListener("click", function () { if (video.paused) video.play().catch(function(){}); });
+  var soundBtn = document.getElementById("sound-btn");
+  function toggleSound() {
+    video.muted = !video.muted;
+    if (!video.muted) video.volume = 1;
+    soundBtn.textContent = video.muted ? "🔇 Sonido" : "🔊 Sonido";
+    video.play().catch(function(){});
+  }
+  soundBtn.addEventListener("click", toggleSound);
+  video.addEventListener("click", function () { if (video.muted) toggleSound(); else if (video.paused) video.play().catch(function(){}); });
 
   function start() {
     if (window.Hls && Hls.isSupported()) {
