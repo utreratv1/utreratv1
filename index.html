@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0c">
 <title>UTRERA TV — En directo</title>
+<!-- Utrera TV app v2 2026-12-28: reproductor nativo primero en iPhone/iPad/Safari -->
 <link rel="preconnect" href="https://utreratv.duckdns.org" crossorigin>
 <link rel="icon" href="logo.png">
 <style>
@@ -218,7 +219,14 @@
   video.addEventListener("click", function () { if (video.muted) toggleSound(); else if (video.paused) video.play().catch(function(){}); });
 
   function start() {
-    if (window.Hls && Hls.isSupported()) {
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = SRC;
+      video.play().catch(function(){});
+      video.addEventListener("error", function () {
+        retries++;
+        setTimeout(start, Math.min(3000 * retries, 15000));
+      }, { once: true });
+    } else if (window.Hls && Hls.isSupported()) {
       var hls = new Hls({ liveSyncDurationCount: 3, maxBufferLength: 30 });
       hls.loadSource(SRC);
       hls.attachMedia(video);
@@ -229,14 +237,6 @@
         else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) { hls.recoverMediaError(); }
         else { hls.destroy(); retries++; setTimeout(start, Math.min(3000 * retries, 15000)); }
       });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = SRC;
-      video.play().catch(function(){});
-      video.addEventListener("error", function () {
-        showStatus("Reconectando…");
-        retries++;
-        setTimeout(start, Math.min(3000 * retries, 15000));
-      }, { once: true });
     } else {
       showStatus("Tu navegador no puede reproducir el directo.");
     }
