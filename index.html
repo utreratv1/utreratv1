@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0c">
 <title>UTRERA TV — En directo</title>
-<!-- Utrera TV app v2 2026-12-28: reproductor nativo primero en iPhone/iPad/Safari -->
-<link rel="preconnect" href="https://utreratv.duckdns.org" crossorigin>
+<!-- Utrera TV app v3 2026-12-28: video por directo.utreratv.es (tunel Cloudflare), reproductor nativo primero en iPhone/iPad/Safari -->
+<link rel="preconnect" href="https://directo.utreratv.es" crossorigin>
 <link rel="icon" href="logo.png">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -198,7 +198,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
-  var SRC = "https://utreratv.duckdns.org/memfs/066e4c21-201b-4378-a771-fd144c6c3b21.m3u8";
+  var SRC = "https://directo.utreratv.es/memfs/066e4c21-201b-4378-a771-fd144c6c3b21.m3u8";
   var video = document.getElementById("video");
   var retries = 0;
 
